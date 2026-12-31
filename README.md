@@ -46,6 +46,12 @@ Just looking? **Try it with made-up songs** needs no headset and doesn't touch y
 - Mapmule talks only to your headset. It has no accounts and collects nothing.
 - Playlists and scores aren't synced.
 
+## Update or remove it
+
+**Updating:** close Mapmule and replace its files with the ones from the new download. Your pairing and choices are kept.
+
+**Removing:** empty the Trash if you don't need those songs, then delete the app's folder. Its settings and headset key are in `%LOCALAPPDATA%\app.mapmule.desktop`. Deleted songs are kept in `MapmuleHolding`, next to `CustomLevels` on each device. Deleting that folder erases them for good.
+
 ## Something not working?
 
 Choose **Save a log** in the **•••** menu and attach it to an issue. Keys, account names, network addresses and your song folder's path are removed from it. Song titles are kept, so look it over first.
@@ -59,5 +65,7 @@ You need Rust. Run the tests with `cargo test --workspace`, and the app with `ca
 [MIT](LICENSE). The libraries inside the app have their own licences, listed in `THIRD-PARTY.txt` in the download.
 
 ---
+
+Made by snowbowls, with a lot of help from Claude.
 
 An unofficial fan project, not made or endorsed by Beat Games, Meta or Valve. No game files, maps or songs are included.
