@@ -3,27 +3,17 @@ use crate::{Device, Result};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeSet, fs, io::Write, path::Path};
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Prefs {
     #[serde(default)]
     keep_off: Vec<Mark>,
     /// Only matters while `ask_first` is on.
     #[serde(default)]
     approved: Vec<Mark>,
-    /// "Sync all" leaves a song alone until the user has approved it. On unless the user turned it
-    /// off, so nothing is copied that nobody asked for.
-    #[serde(default = "yes")]
+    /// "Sync all" leaves a song alone until the user has approved it. Off unless the user turned it
+    /// on: the plain list is easier to understand, and "sync all" shows the counts before copying.
+    #[serde(default)]
     pub ask_first: bool,
-}
-
-fn yes() -> bool {
-    true
-}
-
-impl Default for Prefs {
-    fn default() -> Self {
-        Self { keep_off: vec![], approved: vec![], ask_first: yes() }
-    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

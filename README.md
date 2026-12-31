@@ -11,7 +11,9 @@ Carries your Beat Saber maps between your Windows PC and your Steam Frame, both 
 ## What it does
 
 - Shows the songs of both devices in one list, and where each one is.
-- Asks before a song goes across: **Approve** it, or choose **Don't sync** and it stays where it is. Prefer everything everywhere? Choose **Stop asking**.
+- Syncs everything with **Sync all**, or only the songs you select. You see how many songs go each way before anything is copied.
+- Remembers the songs you don't want on both: choose **Don't sync** and they stay where they are.
+- Can wait for your approval of each new song: turn on **Ask before syncing new songs** in the **•••** menu.
 - Copies over Wi-Fi, in both directions, and checks every file after copying.
 - Points out damaged songs, and songs with a different version on each device. It leaves both alone until you decide.
 - Moves deleted songs to the Trash, so you can put them back.

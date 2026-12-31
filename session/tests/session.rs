@@ -230,9 +230,7 @@ fn ask_first_copies_only_what_was_approved_and_asks_again_later() {
     let dir = tempfile::tempdir().unwrap();
     let mut s = demo::open(dir.path()).unwrap();
     let undecided = |s: &Session| s.snapshot().unwrap().rows.iter().filter(|r| r.undecided).count();
-    assert_eq!(undecided(&s), 8, "on from the start");
-    s.ask_first(false).unwrap();
-    assert_eq!(undecided(&s), 0);
+    assert_eq!(undecided(&s), 0, "off from the start");
     s.ask_first(true).unwrap();
     assert_eq!(undecided(&s), 8);
     assert!(s.preview_and_check(None).unwrap().plan.copies.is_empty());

@@ -385,10 +385,10 @@ fn old_choices() -> Prefs {
 }
 
 #[test]
-fn asks_first_unless_told_otherwise() {
-    assert!(Prefs::default().ask_first && old_choices().ask_first);
-    let off: Prefs = serde_json::from_str(r#"{"ask_first": false}"#).unwrap();
-    assert!(!off.ask_first);
+fn asks_first_only_when_told_to() {
+    assert!(!Prefs::default().ask_first && !old_choices().ask_first);
+    let on: Prefs = serde_json::from_str(r#"{"ask_first": true}"#).unwrap();
+    assert!(on.ask_first);
 }
 
 #[test]

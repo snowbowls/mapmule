@@ -54,7 +54,12 @@ try {
   await click("Pair with frame"); await until(`document.querySelector("#toast").innerText.includes("Pair new host")`);
 
   await click("Try it with made-up songs"); await ready(12);
-  // A new user is asked first, and can choose otherwise without finding the menu.
+  // A new user gets the plain list. Asking first is in the menu, and can be left from the list.
+  assert.equal(await text("#sync"), "Sync all 8"); assert.match(await text("#tabs"), /Only on PC 4\s+Only on Frame 4/); assert.doesNotMatch(await text("#tabs"), /To decide|Approved/);
+  await until(`document.querySelectorAll(".song canvas").length >= 7`);
+  await new Promise((r) => setTimeout(r, 6500)); // the message at the bottom goes away
+  await shot("0-default"); // docs/screenshot.png
+  await click("•••"); await click("Ask before syncing"); await until(`document.querySelector("#sync").disabled`);
   assert.equal(await js(`document.querySelector("#sync").disabled`), true); assert.match(await text("#rows"), /Sync all copies only the songs you approve/);
   assert.match(await text("#tabs"), /All 12\s+Needs a look 2\s+To decide 8\s+Approved 0\s+Not syncing 0\s+On both 2/);
   assert.doesNotMatch(await text("#tabs"), /Only on/);
@@ -161,6 +166,7 @@ try {
   assert.equal(await js(`document.querySelector(".song").lastElementChild.getBoundingClientRect().right >= document.querySelector("#scroll").clientWidth - 1`), true, "rows fill the width");
   // Ask first: songs wait until they are approved.
   await click("Leave demo"); await click("Try it with made-up songs"); await ready(12);
+  await click("•••"); await click("Ask before syncing"); await until(`document.querySelector("#sync").disabled`);
   await click("To decide"); await until(`document.querySelector("#tabs [aria-pressed=true]").textContent.startsWith("To decide")`);
   await shot("11-to-decide-small");
   assert.equal(await js(`document.querySelector("#sync").disabled`), true); assert.match(await text("#state"), /Nothing approved/);
