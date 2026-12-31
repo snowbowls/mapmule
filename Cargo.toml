@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = ["core", "link", "session", "app"]
+
+# RSA and hashing are very slow without this.
+[profile.dev.package."*"]
+opt-level = 2
+
+# Symbol names would carry the builder's folder names.
+[profile.release]
+strip = true

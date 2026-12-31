@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapmule</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="setup" hidden>
+  <h1>Set up Mapmule</h1>
+  <p class="lead">Keep the songs you want on both your PC and your Steam Frame.</p>
+  <ol class="steps">
+    <li id="step-pc"><h2>Songs on this PC</h2><div class="body"></div></li>
+    <li id="step-pair"><h2>Your headset</h2><div class="body"></div></li>
+    <li id="step-frame"><h2>Songs on the headset</h2><div class="body"></div></li>
+  </ol>
+  <div class="row end"><button id="open" class="main" disabled>Continue</button></div>
+  <p class="soft demo-offer">Just looking? <button id="try-demo" class="link">Try it with made-up songs</button><br>No headset needed, and your real songs are not touched.</p>
+  <p class="soft demo-offer">Something not working? <button id="save-log-setup" class="link">Save a log</button> to send with your report.</p>
+</main>
+
+<main id="list" hidden>
+  <header>
+    <div id="demo-note" hidden><span class="grow"><b>Demo.</b> These songs are made up. Your real songs and headset are not touched.</span><button id="leave-demo" class="link">Leave demo</button></div>
+    <div class="bar">
+      <input id="search" type="search" placeholder="Search" aria-label="Search songs" aria-keyshortcuts="/">
+      <span id="state" role="status"></span>
+      <button id="clear" class="link" hidden>Clear</button>
+      <button id="delete" hidden>Delete…</button>
+      <button id="approve" hidden>Approve</button>
+      <button id="skip" hidden>Don’t sync</button>
+      <button id="sync" class="main" disabled>Sync</button>
+      <button id="more" popovertarget="menu" aria-label="More">•••</button>
+    </div>
+    <div id="menu" popover>
+      <button id="rescan">Check for changes</button>
+      <button id="ask-first" aria-pressed="false">Ask before syncing new songs</button>
+      <button id="open-held">Trash</button>
+      <button id="open-keys">Keyboard shortcuts</button>
+      <button id="save-log">Save a log…</button>
+      <button id="to-setup">Setup</button>
+    </div>
+    <div id="tabs" role="group" aria-label="Show"></div>
+  </header>
+  <div id="scroll">
+    <div id="trouble" hidden><p></p><button>Try again</button></div>
+    <table>
+      <thead><tr id="heads"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="soft" hidden></p>
+  </div>
+</main>
+
+<dialog id="dialog"><div id="dialog-body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

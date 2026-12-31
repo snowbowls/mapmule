@@ -1,0 +1,9 @@
+config.local.*
+.env
+CLAUDE.md
+NOTES.md
+
+/target
+node_modules/
+dist/
+/app/gen
